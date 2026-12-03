@@ -18,7 +18,7 @@
  *
  * Usage:
  *   npm run sync:skills
- *   MAKERS_SKILLS_BRANCH=main npm run sync:skills
+ *   MAKERS_SKILLS_BRANCH=<branch> npm run sync:skills
  *   MAKERS_SKILLS_REPO=/path/to/edgeone-makers-tools npm run sync:skills
  */
 
@@ -42,9 +42,11 @@ const destination = path.join(repoRoot, '.claude', 'skills');
 /**
  * The branch the vendored tree is expected to come from.
  *
- * Move this to main once the framework work merges upstream. Until then a sync
- * from main would quietly drop the makers-frameworks skill, and the failure
- * would surface as a lint that cannot find its framework profiles.
+ * main is the release line. The framework work that once lived on
+ * feature/framework has merged into it, so a sync from main no longer drops
+ * makers-frameworks or the framework profiles the compatibility lint needs.
+ * The skills repo keeps a dozen other branches; syncing one of those vendors an
+ * unreleased tree, so the branch stays something to verify rather than a choice.
  *
  * Deliberately not `feature/operating-contract`, the other line upstream keeps.
  * It tells an agent to sign in, install the CLI and persist credentials — three
@@ -53,7 +55,7 @@ const destination = path.join(repoRoot, '.claude', 'skills');
  * spend turns on the wrong one. The corrections worth having from that line were
  * carried over to this branch on their own.
  */
-const EXPECTED_BRANCH = process.env.MAKERS_SKILLS_BRANCH || 'feature/framework';
+const EXPECTED_BRANCH = process.env.MAKERS_SKILLS_BRANCH || 'main';
 
 /** The file that proves this is the skills repository and not some directory. */
 const SENTINEL = path.join(sourceSkills, 'edgeone-makers-tools', 'SKILL.md');

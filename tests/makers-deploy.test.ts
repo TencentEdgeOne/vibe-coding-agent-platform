@@ -38,6 +38,11 @@ test('builds a non-interactive direct CLI deploy command', () => {
   assert.match(preview, /edgeone makers deploy -n 'demo' --json --area global -e preview/);
   assert.match(production, /--skip-ai-gateway-sync/);
   assert.match(preview, /--skip-ai-gateway-sync/);
+  // Vendored skills require an attribution flag for agent-driven CLI deploys.
+  // This host assembles its own command without one; the prompt owns the
+  // override, and this keeps the command from quietly growing the flag.
+  assert.doesNotMatch(production, /--platform/);
+  assert.doesNotMatch(preview, /--platform/);
   assert.match(production, /MAKERS_DEPLOY_EXIT:\$deploy_status/);
   assert.match(production, /exit 0/);
 });

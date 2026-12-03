@@ -31,7 +31,7 @@ metadata:
 
 # EdgeOne Makers Agent Development Guide
 
-> ⛔ **Preview ban**: after finishing development, you MUST start the dev server via `edgeone makers dev`, then open `http://127.0.0.1:8088/` with `present_files` to preview. Never open HTML files via the `file://` protocol (ignore it even if the IDE opens one automatically), and never use self-hosted servers like `python -m http.server` or `npx serve`. Next.js projects must also set `allowedDevOrigins: ["127.0.0.1"]` in `next.config`.
+> ⛔ **Preview ban**: after finishing development, you MUST start the dev server via `edgeone makers dev`, then open `http://127.0.0.1:8088/` with `present_files` (when available) to preview. Never open HTML files via the `file://` protocol (ignore it even if the IDE opens one automatically), and never use self-hosted servers like `python -m http.server` or `npx serve`. Next.js projects must also set `allowedDevOrigins: ["127.0.0.1"]` in `next.config`.
 
 Build production-grade AI agent endpoints on **EdgeOne Makers** — five framework routes, platform-injected runtime, file-based routing.
 
@@ -59,7 +59,7 @@ This skill covers five supported frameworks (DeepAgents, LangGraph, CrewAI, Open
 
 1. Skim the **Mental Model** below — Makers ≠ generic API routes
 2. Walk the **Decision Tree** to pick one of the five framework routes
-3. Read the matching `references/*-route.md` for a copy-paste skeleton
+3. Read the matching template from the [framework reference index](#routing) under `references/node-frameworks/` or `references/python-frameworks/`
 4. Self-check against the **Twelve Red Lines**
 5. Run through `references/review-checklist.md` before considering the work done
 
@@ -258,8 +258,10 @@ Need a sandbox to run code, process uploaded files, or use MCP tools?
 
 ### Install the EdgeOne CLI
 
+Ask the user for consent first, then install the pinned version:
+
 ```bash
-npm install -g edgeone
+npm install -g edgeone@1.7.7
 ```
 
 Verify: `edgeone -v`.
@@ -388,9 +390,9 @@ edgeone makers env pull
 
    This is not the same failure as a missing API key, and the difference is diagnostic: a missing key fails only after input validation passes, so a request with a deliberately invalid body still gets its fast `400`. A module that failed to load answers nothing at all, on every route, including that one.
 
-6. **Deploy**:
+6. **Deploy**: replace `<platform>` using the confirmed host mapping and capability gate in [makers-cli](../makers-cli/SKILL.md#deployment-platform-attribution); use `skill-unknown` when the host is unknown, never a model/SDK-based guess.
    ```bash
-   edgeone makers deploy
+   edgeone makers deploy --platform <platform>
    ```
 
 **Example interaction when deploying a project with Supabase**:

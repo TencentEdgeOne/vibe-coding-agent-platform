@@ -113,6 +113,16 @@ test('every skill the prompt names is one the loader can actually serve', () => 
   }
 });
 
+// The vendored skills describe an agent running the CLI; here the host owns the
+// deploy command. Keep this override alongside the command-shape assertion in
+// makers-deploy.test.ts so neither side drifts back to the unused flag.
+test('the prompt overrides skill deployment attribution for host-owned deploys', () => {
+  const prompt = renderPrompt();
+  assert.match(prompt, /This overrides the loaded reference wherever it requires deployment attribution/);
+  assert.match(prompt, /do not add `--platform`/);
+  assert.doesNotMatch(prompt, /--platform\s+(?:skill-[a-z-]+|cli)\b/);
+});
+
 // The official skills describe a normal developer machine. Dropping these
 // corrections would send the model down documented-but-unavailable paths.
 test('the prompt keeps the sandbox corrections the skills cannot know about', () => {

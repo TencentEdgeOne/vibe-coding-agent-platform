@@ -2,7 +2,7 @@
 
 Detail reference for login-free deployment. For the decision flow and the commands to run, see [SKILL.md](../SKILL.md) — read that first.
 
-Requires CLI `>= 1.6.29`.
+This version of the Skill requires CLI `>= 1.7.7`, including login-free deployment and claim. Follow the shared release-availability check in the deployment Skill; if the required public package is not yet available, stop rather than falling back to an older CLI.
 
 ## Contents
 
@@ -25,11 +25,13 @@ Requires CLI `>= 1.6.29`.
 
 ```bash
 # Anonymous deploy (only takes effect when NOT logged in)
-edgeone makers deploy --anonymous [--site china|global] [--json]
+edgeone makers deploy --platform <platform> --anonymous [--site china|global] [--json]
 
 # Claim an anonymous project into your account (requires login)
 edgeone makers claim [--sid <anonymous-token>] [-t <api-token>] [--json]
 ```
+
+Replace `<platform>` using the confirmed host mapping in [makers-cli](../../makers-cli/SKILL.md#deployment-platform-attribution); use `skill-unknown` if the host is not known. Require `edgeone makers deploy --help` to expose `--platform` before execution, and retain the label when an authenticated invocation ignores `--anonymous` or the claimed project is deployed again.
 
 ### Deploy parameters
 
@@ -69,15 +71,17 @@ Do not pass these — they have no effect and will mislead the user:
 
 ### Success
 
+Illustrative output only; token and signature values are placeholders, not real credentials. Use the actual CLI output at runtime, not these placeholders.
+
 ```json
 {
   "status": "success",
-  "url": "https://my-app-a3f8b2c1.edgeone.dev?eo_token=abc123&eo_time=1234567890",
+  "url": "https://my-app-a3f8b2c1.edgeone.dev?eo_token=<signed-access-token>&eo_time=<signature-timestamp>",
   "projectId": "makers-ihtxkls1k3jc",
   "deploymentId": "dppxfikip2rt",
-  "anonymousToken": "98a71090aaae2670c6fe0024a250d6f3",
-  "claimUrl": "https://console.tencentcloud.com/edgeone/pages/claim?token=98a71090aaae2670c6fe0024a250d6f3",
-  "claimCommand": "edgeone makers claim --sid 98a71090aaae2670c6fe0024a250d6f3",
+  "anonymousToken": "<anonymous-token>",
+  "claimUrl": "https://console.tencentcloud.com/edgeone/pages/claim?token=<anonymous-token>",
+  "claimCommand": "edgeone makers claim --sid <anonymous-token>",
   "expiresAt": "2026-07-28T21:10:48.000Z",
   "site": "global"
 }
@@ -213,7 +217,7 @@ Correct response: tell the user the anonymous quota is used up, and offer loggin
 | `errorCode: TOKEN_EXPIRED` / CGI `code: 104` | Anonymous token expired or unknown | Run the anonymous deploy again — it mints a fresh token. |
 | `InvalidParameter.Security` | Generated project name collided or was rejected | Retry; a new random suffix is generated each run. |
 | `COS upload failed: ...` | Network or credential failure during upload | Retry the deploy. COS credentials are short-lived, so a stale run cannot be resumed. |
-| `Deployment polling timed out after 5 minutes` | Build did not reach a terminal state in time | Retry. Polling runs every 3 s for up to 5 minutes. |
+| `Deployment polling timed out after 5 minutes` | Terminal status was not observed within the polling window | Verify the original remote deployment through supported status tools before another deploy. Timeout is not proof of failure; do not automatically create another project or deployment. |
 | `Deployment failed: <mapped message>` | Remote build failed | Read the mapped message (e.g. `Build script error`, `Install failed`, `Memory exceed limit`, `Time exceed limit`) and fix the project's build. |
 | `Detected logged-in account, --anonymous is ignored` | Credentials were found | Expected. The normal deploy flow runs instead. |
 
@@ -235,7 +239,7 @@ The backend claims **asynchronously** and only migrates projects whose deploymen
 
 ## Claim flow
 
-**Route A — `edgeone login --claim` (the flow, and the only one you present).** Run it immediately after the anonymous deploy, in the background:
+**Route A — `edgeone login --claim` (the flow, and the only one you present).** With the user's consent (it persists project-local credentials once claiming completes), run it in the background right after the anonymous deploy:
 
 ```bash
 edgeone login --claim --local --json
@@ -249,7 +253,7 @@ What it does:
 4. The user logs in and claims on that page; the console relays the login state back to the listener after the claim completes.
 5. On success the CLI saves credentials (plus `.edgeone/auth.json` with `--local`), waits briefly for the async transfer to become visible, links the project (`.edgeone/project.json`), deletes `.edgeone/anonymous.json`, and exits 0 with `{"status":"success","projectId":...,"projectName":...,"linked":true}`.
 
-If it exits non-zero (timeout / not completed), the anonymous state file is still there — re-run the same command for a fresh link.
+A non-zero exit may follow remote completion and failed local persistence. Check effective identity, directory association and original remote ownership through supported tools; do not infer unclaimed status from local files or immediately replay login. Create a fresh listener only after verifying the original claim did not complete and the user's intent remains unchanged.
 
 The bare `claimUrl` from the deploy JSON bypasses all of this: the project gets claimed but the CLI never learns the login state, never links the project, and the next deploy starts a second anonymous project. Never present it.
 
@@ -292,13 +296,13 @@ A site that loads but breaks on first interaction is worse than an explicit logi
 export PAGES_SOURCE=skills
 
 # 1. Not logged in, and this is a plain frontend project
-edgeone makers deploy --anonymous --json
+edgeone makers deploy --platform <platform> --anonymous --json
 # → last stdout line is the JSON result
 
 # 2. Verify the deployment is live
 curl -sSI "<url from the json>" | head -1
 
-# 3. Start the claim listener in the background right away
+# 3. With the user's consent, start the claim listener in the background
 edgeone login --claim --local --json
 # → first JSON line has claimLoginUrl; process exits 0 once the user claims
 ```

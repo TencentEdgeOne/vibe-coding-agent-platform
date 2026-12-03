@@ -92,8 +92,8 @@ test('every vendored reference document on disk is reachable', async () => {
   // dropped documents, which is the failure this is here to catch.
   assert.equal(
     total,
-    45,
-    `the vendored skill tree should expose 45 deeper reference documents, saw ${total}`,
+    46,
+    `the vendored skill tree should expose 46 deeper reference documents, saw ${total}`,
   );
 });
 
