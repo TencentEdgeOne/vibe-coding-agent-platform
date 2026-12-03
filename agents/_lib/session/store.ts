@@ -108,7 +108,7 @@ export function createMemoryBlobStore(): BlobStoreLike {
 
 export function getBlobStore(context?: PersistCapable): BlobStoreLike {
   if (context?.blobStore) return context.blobStore;
-  return (getStore as unknown as (options: { name: string; consistency: 'strong' }) => BlobStoreLike)({
+  return getStore({
     name: BLOB_STORE_NAME,
     consistency: 'strong',
   });
