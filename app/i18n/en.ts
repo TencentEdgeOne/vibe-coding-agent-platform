@@ -133,6 +133,9 @@ export const en = {
     deployOfferAgain: 'The project has updates. Deploy again?',
     deployOfferAction: 'Deploy',
     deployOfferDismiss: 'Not now',
+    // Shown under the deploy offer. {days} comes from shared/project-retention.ts,
+    // the same number the workspace cleanup job deletes on.
+    deployRetentionNotice: 'Demo environment: projects with no preview or deploy for {days} days are deleted automatically. Download the source to host it long term.',
     gatewayPromptTitle: 'Integrate Models to call large models',
     gatewayPromptDeployHint: 'A live site needs this key too.',
     gatewayPromptDocs: 'How to get them',

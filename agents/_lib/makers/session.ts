@@ -13,6 +13,7 @@ import {
   resolveSandboxMakersToken,
 } from './token.ts';
 import { resolveSandboxNpmEnv } from './npm-install.ts';
+import { touchMakersProject } from './heartbeat.ts';
 
 export type PreparedMakersSession = {
   masterToken: string;
@@ -43,6 +44,10 @@ export async function prepareMakersSession(
     area,
     state.makersApiRegion,
   );
+  // Every preview and deploy goes through here, which is what makes it the
+  // activity signal the cleanup job reads. It never throws, and writes at
+  // most once per project per ten minutes.
+  await touchMakersProject(masterToken, projectName, state.makersApiRegion);
   if (options.syncEnv) {
     await syncSandboxEnvToMakersProject(
       context,

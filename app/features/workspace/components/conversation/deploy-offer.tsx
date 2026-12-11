@@ -23,7 +23,12 @@ export const DeployOffer = memo(function DeployOffer({
       role="status"
       onAnimationEnd={presence.finishExit}
     >
-      <span className="deploy-offer-copy">{presence.value.prompt}</span>
+      <span className="deploy-offer-copy">
+        {presence.value.prompt}
+        {presence.value.notice && (
+          <span className="deploy-offer-notice">{presence.value.notice}</span>
+        )}
+      </span>
       <div className="deploy-offer-actions">
         <button
           type="button"

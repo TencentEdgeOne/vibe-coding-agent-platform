@@ -155,6 +155,9 @@ export const zh = {
     deployOfferAgain: '项目有更新，要重新部署吗？',
     deployOfferAction: '部署',
     deployOfferDismiss: '暂不',
+    // Shown under the deploy offer. {days} comes from shared/project-retention.ts,
+    // the same number the workspace cleanup job deletes on.
+    deployRetentionNotice: '演示环境：项目连续 {days} 天无预览或部署将被自动清理，长期使用请下载源码自行部署。',
     gatewayPromptTitle: '集成 Models 调用大模型',
     gatewayPromptDeployHint: '上线后的站点也要这把 Key。',
     gatewayPromptDocs: '如何获取',

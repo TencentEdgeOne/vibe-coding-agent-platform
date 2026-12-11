@@ -5,6 +5,7 @@ import {
   resolveDeployOffer,
 } from '../../../../shared/timeline';
 import type { UiCopy } from '@/app/i18n';
+import { PROJECT_RETENTION_DAYS } from '../../../../shared/project-retention';
 import type { LiveTurnApi } from './use-live-turn';
 import type { WorkspaceStateApi } from './use-workspace-state';
 
@@ -31,6 +32,7 @@ export function useDeployOffer(options: {
       prompt: deployOfferKind === 'again'
         ? t.workspace.deployOfferAgain
         : t.workspace.deployOffer,
+      notice: t.workspace.deployRetentionNotice.replace('{days}', String(PROJECT_RETENTION_DAYS)),
       deploy: t.workspace.deployOfferAction,
       dismiss: t.workspace.deployOfferDismiss,
     }

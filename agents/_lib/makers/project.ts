@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { ConflictError, Makers } from '@edgeone/makers-sdk';
 import type { ProjectState } from '../types.ts';
 import { resolveMakersPublishTarget } from '../../../shared/publish-target.ts';
+import { VIBE_PROJECT_PREFIX } from '../../../shared/project-retention.ts';
 
 // One project per conversation, for preview and deployment alike.
 //
@@ -17,7 +18,9 @@ import { resolveMakersPublishTarget } from '../../../shared/publish-target.ts';
 //
 // Being a pure function of the session directory, the name needs no storage:
 // every turn of the same conversation resolves to the same project.
-const PROJECT_NAME_PREFIX = 'vibe-coding';
+// The prefix is shared by both vibe-coding templates and is what the
+// workspace cleanup job matches on, so it lives in shared/project-retention.ts.
+const PROJECT_NAME_PREFIX = VIBE_PROJECT_PREFIX;
 
 function pickEnvValue(context: AgentContext, key: string) {
   const value = context?.env?.[key];
@@ -34,7 +37,7 @@ export function resolveMakersProjectName(context: AgentContext, state: ProjectSt
 
   // Hashed rather than embedded: the conversation ID ends up in a public
   // hostname once the project is deployed.
-  const digest = createHash('sha256').update(state.sessionDir).digest('hex').slice(0, 10);
+  const digest = createHash('sha256').update(state.sessionDir).digest('hex').slice(0, 12);
   return `${PROJECT_NAME_PREFIX}-${digest}`;
 }
 

@@ -48,6 +48,8 @@ export type ConversationCopy = {
 
 export type DeployOfferCopy = {
   prompt: string;
+  /** The cleanup warning; see shared/project-retention.ts. */
+  notice?: string;
   deploy: string;
   dismiss: string;
 };

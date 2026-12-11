@@ -578,7 +578,7 @@ test('each conversation owns one project, for preview and deploy alike', () => {
   const second = projectState('projects/conversation-b');
 
   const name = resolveMakersProjectName({ env: {} }, first);
-  assert.match(name, /^vibe-coding-[0-9a-f]{10}$/);
+  assert.match(name, /^vibe-app-[0-9a-f]{12}$/);
   assert.notEqual(name, resolveMakersProjectName({ env: {} }, second));
   // Stable without being stored: later turns have to reach the same project.
   assert.equal(resolveMakersProjectName({ env: {} }, projectState('projects/conversation-a')), name);

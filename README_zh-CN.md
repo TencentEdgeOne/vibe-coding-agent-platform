@@ -77,6 +77,15 @@ const result = await context.sandbox.restore({path: projectPath});
 
 **注意**：如果 `restore()` 返回 `failed`，本轮不要再调用 `persist()`，否则可能用不完整的工作区覆盖上一次可用快照。
 
+## 项目保留与自动清理
+
+每个会话在**首次预览**时就会创建一个 Makers 项目，名为 `vibe-app-<12位hex>`（两个模板统一）。每次预览和部署时，运行时会用 `API_TOKEN` 把当前时间写入该项目的环境变量 `VIBE_LAST_ACTIVE_AT`。
+
+同工作空间下的 `vibe-cleaner` 项目每天检查一次，删除连续 1 天没有预览或部署的会话项目。用户在部署卡片和部署成功的回复里会看到这条提示。
+
+- 保留天数：`shared/project-retention.ts` 里的 `PROJECT_RETENTION_DAYS`，需和 `vibe-cleaner` 的 `RETENTION_DAYS` 一致。
+- 设置了 `MAKERS_DEPLOY_PROJECT_NAME` 的固定项目名不会被清理。
+
 ## 本地调试和部署
 
 ### 启动本地开发调试
