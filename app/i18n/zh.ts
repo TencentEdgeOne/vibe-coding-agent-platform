@@ -155,8 +155,6 @@ export const zh = {
     deployOfferAgain: '项目有更新，要重新部署吗？',
     deployOfferAction: '部署',
     deployOfferDismiss: '暂不',
-    // Shown under the deploy offer.
-    deployRetentionNotice: '演示环境，项目创建 1 小时后自动清理，长期使用请下载源码。',
     gatewayPromptTitle: '集成 Models 调用大模型',
     gatewayPromptDeployHint: '上线后的站点也要这把 Key。',
     gatewayPromptDocs: '如何获取',

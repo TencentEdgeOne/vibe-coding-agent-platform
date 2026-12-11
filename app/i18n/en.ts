@@ -133,8 +133,6 @@ export const en = {
     deployOfferAgain: 'The project has updates. Deploy again?',
     deployOfferAction: 'Deploy',
     deployOfferDismiss: 'Not now',
-    // Shown under the deploy offer.
-    deployRetentionNotice: 'Demo environment: projects are cleaned up 1 hour after creation. Download the source to keep yours.',
     gatewayPromptTitle: 'Integrate Models to call large models',
     gatewayPromptDeployHint: 'A live site needs this key too.',
     gatewayPromptDocs: 'How to get them',

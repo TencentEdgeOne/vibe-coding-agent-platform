@@ -31,7 +31,6 @@ export function useDeployOffer(options: {
       prompt: deployOfferKind === 'again'
         ? t.workspace.deployOfferAgain
         : t.workspace.deployOffer,
-      notice: t.workspace.deployRetentionNotice,
       deploy: t.workspace.deployOfferAction,
       dismiss: t.workspace.deployOfferDismiss,
     }

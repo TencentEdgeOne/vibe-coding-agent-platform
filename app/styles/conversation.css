@@ -780,14 +780,6 @@
   line-height: 1.4;
 }
 
-.deploy-offer-notice {
-  display: block;
-  margin-top: 4px;
-  color: var(--n-600);
-  font-size: var(--fs-sm);
-  line-height: 1.45;
-}
-
 .deploy-offer-actions {
   display: flex;
   flex: 0 0 auto;

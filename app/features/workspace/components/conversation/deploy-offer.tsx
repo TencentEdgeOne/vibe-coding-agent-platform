@@ -25,9 +25,6 @@ export const DeployOffer = memo(function DeployOffer({
     >
       <span className="deploy-offer-copy">
         {presence.value.prompt}
-        {presence.value.notice && (
-          <span className="deploy-offer-notice">{presence.value.notice}</span>
-        )}
       </span>
       <div className="deploy-offer-actions">
         <button
