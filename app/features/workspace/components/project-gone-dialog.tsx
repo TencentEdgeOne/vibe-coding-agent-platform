@@ -30,7 +30,7 @@ export function ProjectGoneDialog({
   return (
     <Dialog open={open}>
       <DialogContent
-        className="contact-dialog"
+        className="contact-dialog project-gone-dialog"
         overlayClassName="contact-dialog-overlay"
         showCloseButton={false}
         onEscapeKeyDown={(event: Event) => event.preventDefault()}

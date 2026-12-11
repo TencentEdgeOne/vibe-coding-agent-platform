@@ -131,3 +131,35 @@
     width: 100%;
   }
 }
+
+/*
+ * The project-gone alert: one fact and one way on, so it reads as a small
+ * centered alert rather than the wide two-button contact layout.
+ */
+.contact-dialog.project-gone-dialog {
+  width: min(320px, calc(100vw - 40px));
+  max-width: 320px;
+  padding: 28px 24px 24px;
+}
+
+.project-gone-dialog [data-slot='dialog-header'] {
+  align-items: center;
+  padding: 0;
+  text-align: center;
+}
+
+.project-gone-dialog [data-slot='dialog-title'] {
+  margin-bottom: 6px;
+}
+
+.project-gone-dialog .contact-dialog-footer {
+  min-height: 0;
+  margin-top: 22px;
+  border-top: 0;
+  background: none;
+  padding: 0;
+}
+
+.project-gone-dialog .contact-dialog-footer button {
+  width: 100%;
+}
