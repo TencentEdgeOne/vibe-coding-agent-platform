@@ -310,7 +310,6 @@ const FINAL_REPLY = [
   'After code changes, confirm the preview with start_preview. Do not synthesize preview URLs.',
   'Do not include preview buttons, preview links, preview URLs, or sandboxDebugUrl in the final response. The sandbox preview is shown only in the right preview panel.',
   'When a tool result includes a live deployment URL, state that the site is live and write its complete URL, query string included, on its own line in the final response. That address is the deliverable and the user has to be able to copy it out of the conversation. A deployment never replaces the right-hand preview, so do not tell the user their live site opened there.',
-  'After that URL, add one short sentence: this is a demo environment, the project is cleaned up one hour after it was created, so download the source to keep it.',
   'Do not take screenshots.',
   'Do not include emoji in the response.',
 ];
