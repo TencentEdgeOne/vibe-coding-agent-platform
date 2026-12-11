@@ -79,12 +79,12 @@ const result = await context.sandbox.restore({path: projectPath});
 
 ## Project retention and cleanup
 
-Every conversation creates a Makers project on its **first preview**, named `vibe-app-<12 hex>` (same in both templates). Each preview and deploy writes the current time to the project env var `VIBE_LAST_ACTIVE_AT` with `API_TOKEN`.
+Every conversation creates a Makers project on its **first preview**, named `vibe-app-<12 hex>` (same in both templates). The `vibe-cleaner` project in the same workspace deletes it **1 hour after it was created**.
 
-The `vibe-cleaner` project in the same workspace runs daily and deletes conversation projects with no preview or deploy for 1 day. Users see this notice on the deploy card and in the reply after a deploy.
+Once the project is gone, the workspace shows a dialog whose only action is starting a new conversation. The check runs when a conversation is opened, when a message or deploy is sent (`/prompt` answers 410), and once a minute while the page is open (`/project-status`). See `agents/_lib/makers/project-gone.ts`.
 
-- Retention: `PROJECT_RETENTION_DAYS` in `shared/project-retention.ts`; keep it equal to `RETENTION_DAYS` in `vibe-cleaner`.
-- A name pinned with `MAKERS_DEPLOY_PROJECT_NAME` is never cleaned up.
+- Only a conversation that previewed or deployed can be judged gone; a failed lookup never counts.
+- A name pinned with `MAKERS_DEPLOY_PROJECT_NAME` does not match the cleanup pattern and is never cleaned up.
 
 ## Local debug and deploy
 

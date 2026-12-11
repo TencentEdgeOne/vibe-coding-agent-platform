@@ -155,9 +155,8 @@ export const zh = {
     deployOfferAgain: '项目有更新，要重新部署吗？',
     deployOfferAction: '部署',
     deployOfferDismiss: '暂不',
-    // Shown under the deploy offer. {days} comes from shared/project-retention.ts,
-    // the same number the workspace cleanup job deletes on.
-    deployRetentionNotice: '演示环境：项目连续 {days} 天无预览或部署将被自动清理，长期使用请下载源码自行部署。',
+    // Shown under the deploy offer.
+    deployRetentionNotice: '演示环境，项目创建 1 小时后自动清理，长期使用请下载源码。',
     gatewayPromptTitle: '集成 Models 调用大模型',
     gatewayPromptDeployHint: '上线后的站点也要这把 Key。',
     gatewayPromptDocs: '如何获取',
@@ -193,6 +192,9 @@ export const zh = {
     newProjectConfirmDescription: '当前任务仍在运行，返回会停止本次生成。是否继续？',
     newProjectConfirmCancel: '取消',
     newProjectConfirmContinue: '停止并返回',
+    projectGoneTitle: '演示项目已过期',
+    projectGoneDescription: '演示项目在创建 1 小时后会自动清理，这个对话无法继续。请开始一个新对话。',
+    projectGoneRestart: '开始新对话',
     restoringWorkspace: '正在还原代码与预览…',
     previewStarting: '预览启动中…',
     panelReady: '预览已就绪',

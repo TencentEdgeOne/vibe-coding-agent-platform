@@ -9,6 +9,7 @@ import { previewDisplayPathFromPath } from '../../../shared/preview-display-path
 import type { ModelOption } from '../../../shared/models';
 import { HomeStage } from './components/home-stage';
 import { NewProjectDialog } from './components/new-project-dialog';
+import { ProjectGoneDialog } from './components/project-gone-dialog';
 import { WorkspaceCanvas } from './components/workspace-canvas';
 import { importAgentConversation } from './components/lazy-panels';
 import { SiteHeader } from './components/site-header';
@@ -18,6 +19,7 @@ import { useLazyPanel } from './hooks/use-lazy-panel';
 import { useLiveTurn } from './hooks/use-live-turn';
 import { useNewProject } from './hooks/use-new-project';
 import { usePlatformLinks } from './hooks/use-platform-links';
+import { useProjectGone } from './hooks/use-project-gone';
 import { usePreviewSurface } from './hooks/use-preview-surface';
 import { useSessionResume } from './hooks/use-session-resume';
 import { useWorkspaceCopy } from './hooks/use-workspace-copy';
@@ -120,6 +122,7 @@ export function WorkspaceScreen() {
     workspaceEpochRef,
     loadingRef,
   });
+  useProjectGone({ conversationId, workspace });
 
   const canSend = live.input.trim().length > 0 && !live.loading && !live.stopping;
   const hasWorkspace = live.messages.length > 0
@@ -191,6 +194,13 @@ export function WorkspaceScreen() {
         continueLabel={t.workspace.newProjectConfirmContinue}
         onOpenChange={project.setNewProjectConfirmOpen}
         onConfirm={project.confirmNewProject}
+      />
+      <ProjectGoneDialog
+        open={workspace.projectGone}
+        title={t.workspace.projectGoneTitle}
+        description={t.workspace.projectGoneDescription}
+        restartLabel={t.workspace.projectGoneRestart}
+        onRestart={project.confirmNewProject}
       />
       {resume.resumeChecked && !hasWorkspace && (
         <HomeStage

@@ -196,3 +196,15 @@ export async function fetchFileBatch(
   }
   return files;
 }
+
+/** True only when the server confirmed the conversation's project was cleaned up. */
+export function fetchProjectGone(conversationId: string, signal?: AbortSignal) {
+  return fetch('/project-status', {
+    method: 'GET',
+    headers: conversationHeaders(conversationId),
+    signal,
+  })
+    .then((response) => readJson<{ projectGone?: boolean }>(response))
+    .then((data) => data?.projectGone === true)
+    .catch(() => false);
+}

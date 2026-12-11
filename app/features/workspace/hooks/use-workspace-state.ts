@@ -34,6 +34,8 @@ export function useWorkspaceState() {
   const [unseenPanel, setUnseenPanel] = useState(false);
   const [resultPanelOpen, setResultPanelOpen] = useState(false);
   const [dismissedDeployTurnId, setDismissedDeployTurnId] = useState('');
+  /** The cleanup job deleted this conversation's project; only a restart continues. */
+  const [projectGone, setProjectGone] = useState(false);
   const [gatewayNeeded, setGatewayNeeded] = useState(false);
   const [gatewayDeferred, setGatewayDeferred] = useState(false);
   const [gatewayConfigured, setGatewayConfigured] = useState(false);
@@ -53,6 +55,7 @@ export function useWorkspaceState() {
     setUnseenPanel(false);
     setResultPanelOpen(false);
     setDismissedDeployTurnId('');
+    setProjectGone(false);
     setGatewayNeeded(false);
     setGatewayDeferred(false);
     setGatewayConfigured(false);
@@ -121,6 +124,8 @@ export function useWorkspaceState() {
     setResultPanelOpen,
     dismissedDeployTurnId,
     setDismissedDeployTurnId,
+    projectGone,
+    setProjectGone,
     gatewayNeeded,
     setGatewayNeeded,
     gatewayDeferred,

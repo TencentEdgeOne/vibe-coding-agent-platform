@@ -79,12 +79,12 @@ const result = await context.sandbox.restore({path: projectPath});
 
 ## 项目保留与自动清理
 
-每个会话在**首次预览**时就会创建一个 Makers 项目，名为 `vibe-app-<12位hex>`（两个模板统一）。每次预览和部署时，运行时会用 `API_TOKEN` 把当前时间写入该项目的环境变量 `VIBE_LAST_ACTIVE_AT`。
+每个会话在**首次预览**时创建一个 Makers 项目，名为 `vibe-app-<12位hex>`（两个模板统一）。同工作空间下的 `vibe-cleaner` 会在项目**创建 1 小时后**将其删除。
 
-同工作空间下的 `vibe-cleaner` 项目每天检查一次，删除连续 1 天没有预览或部署的会话项目。用户在部署卡片和部署成功的回复里会看到这条提示。
+项目被删后，工作台会弹窗告知用户，只能开始新对话。检查发生在三处：打开会话时、发送消息或部署时（`/prompt` 返回 410）、页面停留期间每分钟一次（`/project-status`）。实现见 `agents/_lib/makers/project-gone.ts`。
 
-- 保留天数：`shared/project-retention.ts` 里的 `PROJECT_RETENTION_DAYS`，需和 `vibe-cleaner` 的 `RETENTION_DAYS` 一致。
-- 设置了 `MAKERS_DEPLOY_PROJECT_NAME` 的固定项目名不会被清理。
+- 只有预览过或部署过的会话才会被判定为项目已删；查询失败不算。
+- 设置了 `MAKERS_DEPLOY_PROJECT_NAME` 的固定项目名不匹配清理规则，不会被清理。
 
 ## 本地调试和部署
 

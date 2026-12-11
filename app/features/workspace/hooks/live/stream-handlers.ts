@@ -95,6 +95,13 @@ export function createLiveChatSession(sessionOptions: LiveChatSessionOptions): L
   };
 
   const applyResponse = (data: ChatResponse) => {
+    if (data.projectGone) {
+      // The restart dialog explains it; no error bubble under it.
+      workspace.setProjectGone(true);
+      setMessages((current) => current.filter((item) => item.id !== assistantMessageId));
+      setLoading(false);
+      return;
+    }
     if (data.conversation_id) {
       cacheConversationId(data.conversation_id);
       setConversationId(data.conversation_id);

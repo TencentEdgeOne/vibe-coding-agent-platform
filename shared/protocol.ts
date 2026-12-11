@@ -153,6 +153,8 @@ export type ResumeData = {
   gatewayNeeded?: boolean;
   /** User deferred the key; resume should show the reopen chip. */
   gatewaySkipped?: boolean;
+  /** The conversation's Makers project was cleaned up; only a new conversation can continue. */
+  projectGone?: boolean;
   error?: string;
 };
 
@@ -165,6 +167,8 @@ export type WorkspaceSnapshot = {
   deployment?: DeploymentInfo;
   download?: LinkInfo;
   build?: BuildInfo;
+  /** See ResumeData.projectGone. */
+  projectGone?: boolean;
 };
 
 /** Raw Claude JSONL for the Session tab. The file is the source of truth. */
@@ -205,6 +209,8 @@ export type ChatResponse = {
   conversation_id?: string;
   error?: string;
   stopped?: boolean;
+  /** See ResumeData.projectGone. */
+  projectGone?: boolean;
 };
 
 export type ChatStreamEvent =

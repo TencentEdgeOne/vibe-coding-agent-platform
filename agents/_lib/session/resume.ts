@@ -23,6 +23,7 @@ import { createSSEResponse, sseEvent } from '../runtime/sse.ts';
 import { isMakersDeployCommand, isMakersDevCommand } from '../makers/tool-phase.ts';
 import { getRequestQueryParam, resolveConversationId } from '../runtime/request.ts';
 import { withTimeout } from '../utils/timeout.ts';
+import { isConversationProjectGone } from '../makers/project-gone.ts';
 
 function toolNameImpliesProject(name: string) {
   return name.includes('write_project_file')
@@ -113,6 +114,7 @@ async function loadProjectResumeHistory(context: AgentContext, conversationId: s
 
   const hasProject = Boolean(state.created) || activityHistoryImpliesProject(activityHistory);
   const hasPreview = projectStateImpliesPreview(state, activityHistory);
+  const projectGone = await isConversationProjectGone(context, state);
 
   return {
     ok: true as const,
@@ -133,6 +135,7 @@ async function loadProjectResumeHistory(context: AgentContext, conversationId: s
     language: language || undefined,
     gatewayNeeded: state.gatewayPromptPending === true,
     gatewaySkipped: state.gatewaySkipped === true,
+    ...(projectGone ? { projectGone: true } : {}),
   };
 }
 

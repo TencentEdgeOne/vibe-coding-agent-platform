@@ -22,6 +22,7 @@ export function useWorkspaceSnapshot(options: {
     if (data.download?.url) workspace.setDownload(data.download);
     if (data.deployment) workspace.setDeployment(data.deployment);
     if ('build' in data && data.build) workspace.setBuild(data.build);
+    if (data.projectGone) workspace.setProjectGone(true);
     if (data.preview?.url) {
       // A stored URL is proof this conversation published a preview, which is
       // what later lets the Preview tab restore it instead of staying empty.

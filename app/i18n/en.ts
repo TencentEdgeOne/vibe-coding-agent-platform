@@ -133,9 +133,8 @@ export const en = {
     deployOfferAgain: 'The project has updates. Deploy again?',
     deployOfferAction: 'Deploy',
     deployOfferDismiss: 'Not now',
-    // Shown under the deploy offer. {days} comes from shared/project-retention.ts,
-    // the same number the workspace cleanup job deletes on.
-    deployRetentionNotice: 'Demo environment: projects with no preview or deploy for {days} days are deleted automatically. Download the source to host it long term.',
+    // Shown under the deploy offer.
+    deployRetentionNotice: 'Demo environment: projects are cleaned up 1 hour after creation. Download the source to keep yours.',
     gatewayPromptTitle: 'Integrate Models to call large models',
     gatewayPromptDeployHint: 'A live site needs this key too.',
     gatewayPromptDocs: 'How to get them',
@@ -168,6 +167,9 @@ export const en = {
     newProjectConfirmDescription: 'A task is still running. Leaving will stop the current generation. Do you want to continue?',
     newProjectConfirmCancel: 'Cancel',
     newProjectConfirmContinue: 'Stop and leave',
+    projectGoneTitle: 'This demo project has expired',
+    projectGoneDescription: 'Demo projects are cleaned up 1 hour after creation, so this conversation cannot continue. Please start a new one.',
+    projectGoneRestart: 'Start a new conversation',
     restoringWorkspace: 'Restoring code and preview…',
     previewStarting: 'Starting preview…',
     panelReady: 'Preview is ready',

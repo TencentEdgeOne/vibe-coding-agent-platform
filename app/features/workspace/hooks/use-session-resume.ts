@@ -192,6 +192,7 @@ export function useSessionResume(options: {
       // conversation that never published a preview must not have one started
       // for it just because the Preview tab was opened.
       workspace.setHasPublishedPreview(data.hasPreview === true);
+      if (data.projectGone) workspace.setProjectGone(true);
       const liveTaskId = activeTask?.id
         && nextMessages.some((item) => item.id === activeTask.id && item.status === 'running')
         ? activeTask.id
