@@ -14,12 +14,12 @@ import { MAKERS_REFERENCE_SKILL_NAMES } from '../agents/_lib/tools/makers-skills
 test('direct Makers CLI dev and deploy commands have distinct actions', () => {
   const deploy = presentToolActivity({
     name: 'mcp__edgeone-sandbox__commands',
-    inputSummary: 'edgeone makers deploy -n demo --json',
+    inputSummary: 'makers deploy -n demo --json',
   });
   assert.equal(deploy.action, 'Deploy project');
   const dev = presentToolActivity({
     name: 'commands',
-    inputSummary: 'edgeone makers dev --port 8088 --skip-env-sync --name demo',
+    inputSummary: 'makers dev --port 8088 --skip-env-sync --name demo',
   });
   assert.equal(dev.action, 'Create preview');
 });

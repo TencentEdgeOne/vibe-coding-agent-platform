@@ -16,6 +16,8 @@ export const MAKERS_REFERENCE_SKILL_NAMES = [
   'makers-env-adaption',
   'makers-migration',
   'makers-frameworks',
+  'makers-database',
+  'makers-setup',
 ] as const;
 
 export type MakersReferenceSkillName = (typeof MAKERS_REFERENCE_SKILL_NAMES)[number];
@@ -135,7 +137,7 @@ export function buildLoadMakersSkillTool() {
       'Call it again with skill and ref to open one of those deeper documents, for example {"skill":"makers-agents","ref":"platform/sse-protocol.md"}.',
       'These documents exist only on the agent runtime and no file-reading tool can reach them, so this tool is the only way to read them.',
       'Choose only what the user request needs. Independent loads may be issued in parallel in one assistant message.',
-      'Use makers-agents for AI/LLM/SSE endpoints, makers-recipes for project layout, makers-cloud-functions for Node/Go/Python APIs, makers-edge-functions for V8 edge APIs, makers-storage for KV/Blob persistence, makers-middleware for middleware, makers-deploy only for live deployment, makers-cli for CLI commands, makers-env-adaption for restricted environments, and makers-migration for adapting an existing agent project.',
+      'Use makers-agents for AI/LLM/SSE endpoints, makers-recipes for project layout, makers-cloud-functions for Node/Go/Python APIs, makers-edge-functions for V8 edge APIs, makers-storage for KV/Blob persistence, makers-database for managed PostgreSQL tables and SQL, makers-middleware for middleware, makers-deploy only for live deployment, makers-cli for CLI commands, makers-setup for choosing MCP or CLI in a coding agent, makers-env-adaption for restricted environments, and makers-migration for adapting an existing agent project.',
     ].join(' '),
     {
       skill: makersReferenceSkillSchema.describe('The specific Makers reference skill to load.'),

@@ -106,7 +106,7 @@ test('a failing compatibility check reaches the caller as its own report', async
   // The wrong turn this failure used to invite, ruled out in the message that
   // replaces it.
   assert.doesNotMatch(failure.message, /SANDBOX_UNKNOWN_ERROR/);
-  assert.match(failure.message, /not the EdgeOne CLI/);
+  assert.match(failure.message, /not the Makers CLI/);
 });
 
 test('a passing compatibility check is silent', async () => {
@@ -507,7 +507,7 @@ export function onRequest() {
   assert.equal(result.exitCode, 0, result.stderr);
 });
 
-// The whole reason this check exists: `edgeone makers dev` runs the framework's
+// The whole reason this check exists: `makers dev` runs the framework's
 // own dev server, which never loads the platform adapter, so a project missing
 // one previews green and deploys broken. The lint is the only gate that sees it.
 test('a server-rendered framework without its platform adapter is rejected', async () => {

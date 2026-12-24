@@ -139,12 +139,12 @@ test('the token and the gateway key never reach a live patch', () => {
   const stream = install({ context, getSend: () => sink.send, intervalMs: 0 });
   const end = stream.begin({
     toolUseId: 'toolu_1',
-    command: 'edgeone makers deploy',
+    command: 'makers deploy',
     secrets: ['sandbox-token-value', 'gateway-key-value'],
   });
   emit({
     data: 'token=sandbox-token-value key=gateway-key-value\n',
-    command: 'edgeone makers deploy',
+    command: 'makers deploy',
     toolUseId: 'toolu_1',
   });
 

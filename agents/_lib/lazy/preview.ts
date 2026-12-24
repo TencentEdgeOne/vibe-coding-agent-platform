@@ -2,7 +2,7 @@
  * A preview, once the sandbox is already holding the project.
  *
  * Callers that need code restored call `activateSandbox` first. What remains
- * here is: wait for the install that activation started, run `edgeone makers
+ * here is: wait for the install that activation started, run `makers
  * dev` if the dev server is not already answering, then mint a public URL
  * from this request's host and token.
  */

@@ -93,7 +93,7 @@ test('deploy and preview rows hide empty arguments and model-facing results', ()
 });
 
 test('a plain failure from either tool stays readable', () => {
-  const error = 'Failed to start edgeone makers dev.';
+  const error = 'Failed to start makers dev.';
   assert.equal(summarizeToolOutput(error, '', 'start_preview'), error);
   assert.equal(summarizeToolOutput(error, '', 'deploy_project'), error);
 });

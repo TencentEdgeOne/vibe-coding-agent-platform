@@ -133,7 +133,12 @@ test('a brand-new project activates once per request and does not probe or resto
   assert.equal(fixture.calls.extendTimeout, 1);
   assert.equal(fixture.calls.makeDir, 2);
   assert.equal(fixture.calls.restore, 0);
-  assert.equal(fixture.calls.commands.length, 0);
+  assert.equal(fixture.calls.commands.length, 1, 'only the Makers CLI probe runs');
+  assert.equal(
+    fixture.calls.commands.filter((command) => command.includes('npm install -g')).length,
+    0,
+    'a sandbox that has the CLI is not reinstalled',
+  );
   assert.equal(await first.dependenciesReady, true);
 });
 
@@ -324,7 +329,7 @@ test('an empty preview refresh does not boot the sandbox', async () => {
   assert.equal(body.preview?.url, undefined);
   assert.equal(fixture.calls.extendTimeout, 0);
   assert.equal(fixture.calls.restore, 0);
-  assert.equal(fixture.calls.commands.length, 0);
+  assert.equal(fixture.calls.commands.length, 0, 'an empty preview refresh does not touch the sandbox');
 });
 
 test('workspace status is announced only while a cold sandbox is being prepared', async () => {

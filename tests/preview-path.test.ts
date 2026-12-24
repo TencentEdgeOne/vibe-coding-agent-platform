@@ -351,7 +351,7 @@ test('sandbox preview strips the public prefix before forwarding to makers-dev',
   assert.match(preview, /buildMakersDevLaunchCommand/);
   assert.match(preview, /assertMakersProjectCompatible/);
   assert.match(preview, /getHost\?\.\(PREVIEW_PUBLIC_PORT\)/);
-  assert.match(makersDev, /edgeone makers dev/);
+  assert.match(makersDev, /makers dev/);
   assert.match(makersDev, /skip-env-sync/);
   assert.match(makersDev, /skip-ai-gateway-sync/);
   assert.match(makersDev, /buildPreviewProxyScript/);

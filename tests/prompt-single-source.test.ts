@@ -127,12 +127,12 @@ test('the prompt overrides skill deployment attribution for host-owned deploys',
 // corrections would send the model down documented-but-unavailable paths.
 test('the prompt keeps the sandbox corrections the skills cannot know about', () => {
   const prompt = renderPrompt();
-  assert.match(prompt, /target sandbox image is expected to provide the EdgeOne CLI/);
+  assert.match(prompt, /target sandbox image is expected to provide the Makers CLI/);
   assert.match(prompt, /Run it directly with the commands tool/);
   assert.match(prompt, /The host starts the right-hand development preview/);
   assert.doesNotMatch(
     prompt,
-    new RegExp(`edgeone makers dev --port ${MAKERS_DEV_PORT} --skip-env-sync --skip-ai-gateway-sync`),
+    new RegExp(`makers dev --port ${MAKERS_DEV_PORT} --skip-env-sync --skip-ai-gateway-sync`),
   );
   // The publish area is resolved from the request's public host and injected
   // into the command by the wrapper. A literal here would be a per-turn value
@@ -145,10 +145,10 @@ test('the prompt keeps the sandbox corrections the skills cannot know about', ()
   );
   // Publishing is a tool the deploy button asks for by sending a user turn.
   // Teaching the CLI here would make every coding turn a chance to publish.
-  assert.doesNotMatch(prompt, /edgeone makers deploy --json/);
+  assert.doesNotMatch(prompt, /makers deploy --json/);
   assert.doesNotMatch(prompt, /deploy_project/);
   assert.doesNotMatch(prompt, /vibe-coding-playground/);
-  assert.match(prompt, /one read-only edgeone --version check is allowed/);
+  assert.match(prompt, /one read-only makers --version check is allowed/);
   assert.match(prompt, /errorCode=MAKERS_CLI_UNAVAILABLE, stop immediately/);
   assert.match(prompt, /Do not inspect PATH or installation directories/);
   assert.match(prompt, /host injects a short-lived tenant credential/i);
@@ -232,7 +232,7 @@ test('the prompt keeps its tool contracts and workspace boundary', () => {
   // that replaced the ban.
   assert.match(prompt, /start_preview is how you ask for the preview/);
   assert.match(prompt, /do not start a preview server through commands/);
-  assert.doesNotMatch(prompt, /Run edgeone makers deploy/);
+  assert.doesNotMatch(prompt, /Run makers deploy/);
   assert.doesNotMatch(prompt, /publish_preview|deploy_to_makers|get_preview_link|deploy_project/);
   assert.match(prompt, /I can only help create or modify web projects/);
 });

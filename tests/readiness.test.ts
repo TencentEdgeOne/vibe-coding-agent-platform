@@ -175,7 +175,7 @@ test('activation is settled once per request', async () => {
   await activateSandbox(context, 'cid-once');
   assert.equal(calls.extendTimeout, 1, 'a live sandbox stays live for the rest of the request');
   assert.equal(calls.makeDir, 2, 'sessionDir and appDir, once for both askers');
-  assert.equal(calls.commands, 0, 'a project that was never created is not probed');
+  assert.equal(calls.commands, 1, 'a project that was never created is only probed for the Makers CLI');
   assert.equal(calls.restore, 0, 'and nothing is restored');
 });
 

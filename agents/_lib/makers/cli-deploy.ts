@@ -111,7 +111,7 @@ function makersDeployLaunch(
   const previewEnvironment = /(?:^|\s)(?:-e|--environment)(?:\s+|=)preview(?:\s|$)/i
     .test(requestedCommand);
   return [
-    'edgeone makers deploy',
+    'makers deploy',
     `-n ${shellQuote(projectName)}`,
     '--json',
     `--area ${area}`,
@@ -541,10 +541,10 @@ export function diagnoseMakersDeployFailure(
   // would quote that success payload back as the reason it failed; the
   // disagreement between the two is the finding.
   const error = parsed.status === 'success'
-    ? `edgeone makers deploy printed a success result but exited with code ${exitCode ?? 'non-zero'}.`
+    ? `makers deploy printed a success result but exited with code ${exitCode ?? 'non-zero'}.`
     : lines[causeIndex]
       || (exitCode != null
-        ? `edgeone makers deploy exited with code ${exitCode} without printing a result.`
+        ? `makers deploy exited with code ${exitCode} without printing a result.`
         : DEPLOY_PARSE_FAILURE);
   return detail ? { error, detail } : { error };
 }

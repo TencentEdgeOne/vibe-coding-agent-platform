@@ -34,7 +34,7 @@ export async function handleDevCommandResult(
   const devExitCode = parseMakersDevExitCode(makersOutput);
   if (devExitCode != null && devExitCode !== 0) {
     if (isEdgeoneCliUnavailable(makersOutput)) {
-      return withMakersCliUnavailableError(result, 'edgeone makers dev');
+      return withMakersCliUnavailableError(result, 'makers dev');
     }
     // The one launch failure that says nothing about the project: the
     // port was still held, so the CLI came up healthy somewhere the
@@ -47,7 +47,7 @@ export async function handleDevCommandResult(
           status: 'error',
           errorCode: 'MAKERS_DEV_PORT_DRIFT',
           retryable: true,
-          error: 'edgeone makers dev started on a port the preview proxy does not forward to, because the previous dev server still held the expected one.',
+          error: 'makers dev started on a port the preview proxy does not forward to, because the previous dev server still held the expected one.',
           instruction: 'Run the same preview command once more. Nothing in the generated project caused this, so do not change project files, and do not kill processes or free ports yourself — the launcher terminates the previous server before this next attempt.',
         })),
         isError: true,
@@ -71,7 +71,7 @@ export async function handleDevCommandResult(
       ...appendText(result, JSON.stringify({
         status: 'error',
         error: describeMissingMakersRuntimeToken(makersOutput)
-          || `edgeone makers dev exited with code ${devExitCode}.`,
+          || `makers dev exited with code ${devExitCode}.`,
         exitCode: devExitCode,
       })),
       isError: true,

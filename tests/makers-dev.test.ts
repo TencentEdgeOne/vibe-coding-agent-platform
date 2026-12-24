@@ -75,7 +75,7 @@ test('the preview root keeps its trailing slash, and its access token', () => {
 
 test('makers-dev launch is non-interactive and does not pass a token flag', () => {
   const command = buildMakersDevLaunchCommand(MAKERS_DEV_PORT, 'vibe-coding-playground');
-  assert.match(command, new RegExp(`edgeone makers dev --port ${MAKERS_DEV_PORT}`));
+  assert.match(command, new RegExp(`makers dev --port ${MAKERS_DEV_PORT}`));
   assert.match(command, /--skip-env-sync/);
   assert.match(command, /--skip-ai-gateway-sync/);
   assert.match(command, /--name 'vibe-coding-playground'/);
@@ -96,7 +96,7 @@ test('makers-dev launch leaves the publish area to the project create', () => {
     projectName: 'demo',
     assetPrefixEnvName: PREVIEW_ASSET_PREFIX_ENV,
   });
-  assert.match(background, /edgeone makers dev/);
+  assert.match(background, /makers dev/);
   assert.doesNotMatch(background, /--area/);
 });
 
@@ -178,7 +178,7 @@ test('makers-dev runs behind the prefix-stripping preview proxy', () => {
     projectName: 'vibe-coding-playground',
     assetPrefixEnvName: PREVIEW_ASSET_PREFIX_ENV,
   });
-  assert.match(command, new RegExp(`nohup edgeone makers dev --port ${MAKERS_DEV_PORT}`));
+  assert.match(command, new RegExp(`nohup makers dev --port ${MAKERS_DEV_PORT}`));
   assert.match(command, /edgeone-preview-proxy\.cjs/);
   assert.match(
     command,
@@ -237,7 +237,7 @@ test('makers-dev is told the prefix its framework must put in front of assets', 
   // it. Exported anywhere else and makers dev would never see it.
   assert.match(
     command,
-    new RegExp(`${PREVIEW_ASSET_PREFIX_ENV}='/preview' nohup edgeone makers dev`),
+    new RegExp(`${PREVIEW_ASSET_PREFIX_ENV}='/preview' nohup makers dev`),
   );
   // No trailing slash: assetPrefix is concatenated with /_next/..., so /preview/
   // would resolve assets at //_next and miss the gateway route entirely.
@@ -260,7 +260,7 @@ test('makers-dev drains the npm warmup before it starts the framework', () => {
 
   const alreadyRunning = command.indexOf('MAKERS_DEV_READY=already-running');
   const wait = command.indexOf('__warmup_pid');
-  const launch = command.indexOf('nohup edgeone makers dev');
+  const launch = command.indexOf('nohup makers dev');
   assert.ok(wait !== -1, 'the warmup is never waited for');
   // A preview that is already answering must not stall on an unrelated install.
   assert.ok(alreadyRunning !== -1 && alreadyRunning < wait, 'reuse must not wait');

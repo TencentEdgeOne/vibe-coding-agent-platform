@@ -9,7 +9,7 @@
  *
  * This is a display filter and belongs only at the render boundary. Two things
  * downstream still match on the raw text — `presentToolActivity` recognises a
- * preview row by the `edgeone makers dev` in its summary, and resume finds the
+ * preview row by the `makers dev` in its summary, and resume finds the
  * same command when restoring a conversation — so rewriting a value before it is
  * stored would quietly break both. Filtering at render also keeps the
  * narration/summary echo checks comparing raw text against raw text; redacting

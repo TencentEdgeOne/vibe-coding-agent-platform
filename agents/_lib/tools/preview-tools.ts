@@ -30,7 +30,7 @@ export type PreviewToolLifecycle = {
  * The preview, as something the agent can ask for by name.
  *
  * Before this, the only way the agent could bring a preview up was to run
- * `edgeone makers dev` through the shell tool and read the launcher's output,
+ * `makers dev` through the shell tool and read the launcher's output,
  * which made the preview a side effect of a command rather than a step in the
  * task. With a tool, the URL and the verdict on the generated routes come back
  * in the tool result, so the agent can act on a project that does not serve —

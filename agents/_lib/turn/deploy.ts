@@ -76,7 +76,7 @@ const sleep = (ms: number) => new Promise((resolve) => { setTimeout(resolve, ms)
 // The transcript row this pipeline writes. Matching the command the model would
 // have typed keeps one "Deploy project" entry in the activity stream, whoever
 // started it.
-const DEPLOY_ACTIVITY_COMMAND = 'edgeone makers deploy';
+const DEPLOY_ACTIVITY_COMMAND = 'makers deploy';
 
 const COPY = {
   zh: {
@@ -394,7 +394,7 @@ export async function runDeployPipeline(
     // is how it ended, not why.
     const error = describeMissingMakersRuntimeToken(stdout)
       || (timedOut && outcome.error === DEPLOY_PARSE_FAILURE
-        ? `edgeone makers deploy did not finish within ${DEPLOY_TIMEOUT_SECONDS} seconds.`
+        ? `makers deploy did not finish within ${DEPLOY_TIMEOUT_SECONDS} seconds.`
         : outcome.error);
     await fail(error, outcome.status === 'error' ? outcome.detail ?? '' : '');
     return;

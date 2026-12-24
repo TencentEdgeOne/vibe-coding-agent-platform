@@ -106,6 +106,7 @@ export const en = {
       deployment: 'Deployment',
       environment: 'Environment setup',
       framework: 'Framework setup',
+      database: 'Database',
     },
     referenceDetail: 'in depth',
     // Stands for a run of routine file work folded into one row. {count} is the

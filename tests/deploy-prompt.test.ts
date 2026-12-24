@@ -23,7 +23,7 @@ const deployTurn = (status: 'completed' | 'failed'): DeployOfferMessage => ({
     {
       kind: 'tool',
       name: 'commands',
-      inputSummary: 'edgeone makers deploy --json',
+      inputSummary: 'makers deploy --json',
       status,
     },
   ],

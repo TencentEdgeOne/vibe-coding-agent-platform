@@ -1,5 +1,5 @@
 // Preview topology inside the sandbox:
-//   edgeone makers dev  → :8088 (application at /)
+//   makers dev  → :8088 (application at /)
 //   strip-prefix proxy  → :3000 (/preview/* → :8088/*)
 //   sandbox gateway     → :9000 public host at /preview/
 export const MAKERS_DEV_PORT = 8088;
@@ -54,7 +54,7 @@ export const ARCHIVE_EXCLUDED_DIRECTORIES = [
   'venv',
   // Created by static-http preview (legacy) or unused; keep hidden.
   'preview',
-  // Created by `edgeone makers deploy` / `makers dev`; contains platform metadata, not app source.
+  // Created by `makers deploy` / `makers dev`; contains platform metadata, not app source.
   '.edgeone',
 ];
 
@@ -88,7 +88,7 @@ export const FILE_TREE_IGNORED_DIRECTORIES = [
   'venv',
   // Legacy static-preview output — not project source.
   'preview',
-  // Created by `edgeone makers deploy` / `makers dev`; hide it from the Files panel.
+  // Created by `makers deploy` / `makers dev`; hide it from the Files panel.
   '.edgeone',
 ];
 

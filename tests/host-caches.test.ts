@@ -78,7 +78,7 @@ function failingLintContext(counter: { commands: number }) {
   } as unknown as AgentContext;
 }
 
-// The preview panel, start_preview, and the agent's own `edgeone makers dev`
+// The preview panel, start_preview, and the agent's own `makers dev`
 // all start the dev server, often at the same moment and from different requests.
 test('preview starts from different requests at once share one launch', async () => {
   const alone = { commands: 0 };

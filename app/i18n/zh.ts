@@ -125,6 +125,7 @@ export const zh = {
       deployment: '部署上线',
       environment: '环境适配',
       framework: '框架适配',
+      database: '数据库',
     },
     /** Marks the row where the agent goes past the overview of a topic. */
     referenceDetail: '详细用法',

@@ -296,7 +296,8 @@ export type ReferenceTopic =
   | 'cli'
   | 'deployment'
   | 'environment'
-  | 'framework';
+  | 'framework'
+  | 'database';
 
 export const REFERENCE_TOPICS: Readonly<Record<string, ReferenceTopic>> = {
   'edgeone-makers-tools': 'platform',
@@ -311,6 +312,8 @@ export const REFERENCE_TOPICS: Readonly<Record<string, ReferenceTopic>> = {
   'makers-deploy': 'deployment',
   'makers-env-adaption': 'environment',
   'makers-frameworks': 'framework',
+  'makers-database': 'database',
+  'makers-setup': 'environment',
 };
 
 export type ToolPresentation = {
@@ -583,8 +586,10 @@ export function presentToolActivity(
     return { action: 'Create preview' };
   }
   if (name === 'commands' || name.includes('command')) {
-    if (/\bedgeone\s+makers\s+deploy\b/i.test(target)) return { action: 'Deploy project' };
-    if (/\bedgeone\s+makers\s+dev\b/i.test(target)) return { action: 'Create preview' };
+    // `\bmakers\s+...` matches both the template's `makers deploy` / `makers dev`
+    // and the `edgeone makers ...` form older transcripts carry.
+    if (/\bmakers\s+deploy\b/i.test(target)) return { action: 'Deploy project' };
+    if (/\bmakers\s+dev\b/i.test(target)) return { action: 'Create preview' };
     return { action: 'Run command', target };
   }
   return { action: 'Run command', target: target || shortToolName(activity.name) };

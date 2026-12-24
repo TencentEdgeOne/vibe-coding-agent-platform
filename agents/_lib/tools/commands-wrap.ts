@@ -172,7 +172,7 @@ export function wrapSandboxTools(
             versionExitCode === 127
             || isEdgeoneCliUnavailable(versionOutput)
           ) {
-            return withMakersCliUnavailableError(result, 'edgeone --version');
+            return withMakersCliUnavailableError(result, 'makers --version');
           }
           if (versionExitCode != null && versionExitCode !== 0) {
             return {
@@ -180,7 +180,7 @@ export function wrapSandboxTools(
                 status: 'error',
                 errorCode: 'MAKERS_CLI_VERSION_CHECK_FAILED',
                 retryable: false,
-                error: `edgeone --version exited with code ${versionExitCode}.`,
+                error: `makers --version exited with code ${versionExitCode}.`,
                 exitCode: versionExitCode,
               })),
               isError: true,

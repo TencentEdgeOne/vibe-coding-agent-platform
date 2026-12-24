@@ -52,7 +52,7 @@ const write = (id: string, path: string, status: ToolActivity['status'] = 'compl
 const deploy = (id: string) => tool({
   name: 'commands',
   toolUseId: id,
-  inputSummary: 'edgeone makers deploy',
+  inputSummary: 'makers deploy',
 });
 
 function toolBlocks(activities: ToolActivity[]) {

@@ -112,7 +112,7 @@ export async function assertMakersProjectCompatible(
   const result = await runMakersCompatibilityCheck(context, state);
   if (result.exitCode !== 0) {
     throw new Error(
-      `Makers compatibility check failed:\n${result.stderr || result.stdout}\nThis is the project lint, not the EdgeOne CLI: do not check the CLI version or inspect the environment. Fix only the reported project files, then rerun the same EdgeOne CLI command.`,
+      `Makers compatibility check failed:\n${result.stderr || result.stdout}\nThis is the project lint, not the Makers CLI: do not check the CLI version or inspect the environment. Fix only the reported project files, then rerun the same Makers CLI command.`,
     );
   }
 }

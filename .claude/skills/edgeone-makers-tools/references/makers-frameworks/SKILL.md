@@ -30,7 +30,7 @@ validate:
   - pattern: "serverWrapper"
     message: "serverWrapper is the @edgeone/vite 1.x API. Version 2.x discovers the framework entry through the Universal Deploy protocol, so the option is both unnecessary and ignored."
   - pattern: "(?:async\\s+)?(?:redirects|rewrites)\\s*(?:\\(|:)"
-    message: "this platform does not run Next.js redirects or rewrites. Declare them in edgeone.json instead, which is the only place they take effect."
+    message: "Next.js routing review: retain next.config redirects/rewrites when the invoked OpenNext adapter emits them; verify generated routes and preview behavior before considering edgeone.json overrides."
   - pattern: "nitro(?:V2)?Plugin|@tanstack/start-plugin-nitro"
     message: "the EdgeOne TanStack Start adapter cannot be used alongside a Nitro plugin. Drop the Nitro plugin; an official preset is not published yet."
 metadata:
@@ -56,9 +56,9 @@ verify — and differs only in the values below.
 
 ## The adapter is a deploy-time contract, not a preview-time one
 
-`edgeone makers dev` starts **the framework's own dev server** (it reads `devCommand`
+`makers dev` starts **the framework's own dev server** (it reads `devCommand`
 from `edgeone.json`, falling back to the `dev` script in `package.json`). The platform
-adapter takes no part in that. `edgeone makers deploy` is different: it runs the build
+adapter takes no part in that. `makers deploy` is different: it runs the build
 and expects the adapter to have written platform output.
 
 So a project that needs an adapter and does not have one **previews perfectly and
@@ -84,7 +84,7 @@ entry-file contract the builder must recognise — a wrong one serves silent 404
 | Vike | [references/vike.md](references/vike.md) |
 | Next.js | [references/nextjs.md](references/nextjs.md) |
 | Nuxt | [references/nuxt.md](references/nuxt.md) |
-| NestJS (Node Cloud Function, CLI `1.7.8`+) | [references/nestjs.md](references/nestjs.md) |
+| NestJS (Node Cloud Function, `@edgeone/makers` 1.0.2+) | [references/nestjs.md](references/nestjs.md) |
 | Vite / React / Vue single-page app | [references/vite-spa.md](references/vite-spa.md) |
 | Hugo and other static site generators | [references/static-generators.md](references/static-generators.md) |
 | Anything else (Docusaurus, Angular, Gatsby, Hexo, Qwik, Remix, Solid) | [references/other-frameworks.md](references/other-frameworks.md) |

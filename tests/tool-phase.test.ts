@@ -34,7 +34,7 @@ test('detects install, preview, and verification commands', () => {
   assert.equal(isInstallCommand("pgrep -af 'npm install'"), false);
   assert.equal(isPreviewCommand('npm run dev'), true);
   assert.equal(isPreviewCommand('vite dev --host'), true);
-  assert.equal(isPreviewCommand('edgeone makers dev --skip-env-sync'), true);
+  assert.equal(isPreviewCommand('makers dev --skip-env-sync'), true);
   assert.equal(isPreviewCommand('npm run lint'), false);
   assert.equal(isPreviewCommand('npm run build'), false);
   assert.equal(isVerificationCommand('npm run build'), true);
@@ -46,24 +46,24 @@ test('detects install, preview, and verification commands', () => {
 
 test('a command that names the launcher in order to kill it is not a launch', () => {
   // The wrapper replaces a launch command with its own launcher script. Reading
-  // `pkill -f "edgeone makers dev"` as a launch answered a stop request with
+  // `pkill -f "makers dev"` as a launch answered a stop request with
   // "already-running" and dropped the pkill, so the dev server could not be
   // restarted at all once its dependencies changed under it.
-  assert.equal(isMakersDevCommand('pkill -f "edgeone makers dev"'), false);
-  assert.equal(isMakersDevCommand("pgrep -f 'edgeone makers dev'"), false);
-  assert.equal(isMakersDeployCommand('pkill -f "edgeone makers deploy"'), false);
+  assert.equal(isMakersDevCommand('pkill -f "makers dev"'), false);
+  assert.equal(isMakersDevCommand("pgrep -f 'makers dev'"), false);
+  assert.equal(isMakersDeployCommand('pkill -f "makers deploy"'), false);
   assert.equal(isPreviewCommand('pkill -f "npm run dev"'), false);
   // Still a launch wherever it is actually invoked, including behind a wrapper
   // or after a directory change: losing these would let the model start a dev
   // server the host knows nothing about.
-  assert.equal(isMakersDevCommand('edgeone makers dev --port 8088'), true);
-  assert.equal(isMakersDevCommand('cd app && edgeone makers dev'), true);
-  assert.equal(isMakersDevCommand('nohup edgeone makers dev &'), true);
+  assert.equal(isMakersDevCommand('makers dev --port 8088'), true);
+  assert.equal(isMakersDevCommand('cd app && makers dev'), true);
+  assert.equal(isMakersDevCommand('nohup makers dev &'), true);
   assert.equal(
-    isMakersDevCommand('edgeone makers dev --name "edgeone makers deploy"'),
+    isMakersDevCommand('makers dev --name "makers deploy"'),
     true,
   );
-  assert.equal(isMakersDeployCommand('edgeone makers deploy -n \'demo\''), true);
+  assert.equal(isMakersDeployCommand('makers deploy -n \'demo\''), true);
 });
 
 test('appends EXIT echo to install and verification commands once', () => {
@@ -84,48 +84,48 @@ test('appends EXIT echo to install and verification commands once', () => {
 });
 
 test('allows direct Makers CLI lifecycle commands but blocks unsafe CLI operations', () => {
-  assert.equal(forbiddenSandboxCommandReason('edgeone makers deploy --json'), null);
+  assert.equal(forbiddenSandboxCommandReason('makers deploy --json'), null);
   assert.equal(
-    forbiddenSandboxCommandReason('edgeone makers dev --port 8088 --skip-env-sync'),
+    forbiddenSandboxCommandReason('makers dev --port 8088 --skip-env-sync'),
     null,
   );
-  assert.equal(forbiddenSandboxCommandReason('edgeone --version'), null);
-  assert.equal(forbiddenSandboxCommandReason('edgeone -v; echo "EXIT:$?"'), null);
-  assert.equal(isEdgeoneVersionCommand('edgeone --version'), true);
-  assert.match(buildEdgeoneVersionCheckCommand(), /EDGEONE_VERSION_EXIT:\$version_status/);
+  assert.equal(forbiddenSandboxCommandReason('makers --version'), null);
+  assert.equal(forbiddenSandboxCommandReason('makers -v; echo "EXIT:$?"'), null);
+  assert.equal(isEdgeoneVersionCommand('makers --version'), true);
+  assert.match(buildEdgeoneVersionCheckCommand(), /MAKERS_VERSION_EXIT:\$version_status/);
   assert.equal(
-    parseEdgeoneVersionExitCode('edgeone: not found\nEDGEONE_VERSION_EXIT:127\n'),
+    parseEdgeoneVersionExitCode('makers: not found\nMAKERS_VERSION_EXIT:127\n'),
     127,
   );
   assert.equal(
     isEdgeoneCliUnavailable(
-      "nohup: failed to run command 'edgeone': No such file or directory",
+      "nohup: failed to run command 'makers': No such file or directory",
     ),
     true,
   );
   assert.equal(
-    isEdgeoneCliUnavailable('/bin/sh: 2: edgeone: not found'),
+    isEdgeoneCliUnavailable('/bin/sh: 2: makers: not found'),
     true,
   );
   assert.equal(
-    isEdgeoneCliUnavailable('zsh: command not found: edgeone'),
+    isEdgeoneCliUnavailable('zsh: command not found: makers'),
     true,
   );
   assert.equal(
-    isEdgeoneCliUnavailable('Makers project not found for edgeone deployment'),
+    isEdgeoneCliUnavailable('Makers project not found for deployment'),
     false,
   );
   assert.match(
-    forbiddenSandboxCommandReason('edgeone --version; rm -rf /tmp/project') || '',
-    /Only use the sandbox EdgeOne CLI/,
+    forbiddenSandboxCommandReason('makers --version; rm -rf /tmp/project') || '',
+    /Only use the sandbox Makers CLI/,
   );
   assert.match(
-    forbiddenSandboxCommandReason('edgeone makers deploy -t secret --json') || '',
+    forbiddenSandboxCommandReason('makers deploy -t secret --json') || '',
     /Do not pass a token/,
   );
   assert.match(
-    forbiddenSandboxCommandReason('edgeone login --site china') || '',
-    /Only use the sandbox EdgeOne CLI/,
+    forbiddenSandboxCommandReason('makers login --site china') || '',
+    /Only use the sandbox Makers CLI/,
   );
   assert.match(
     forbiddenSandboxCommandReason('curl https://pages-api.cloud.tencent.com/v1') || '',
@@ -140,8 +140,13 @@ test('allows direct Makers CLI lifecycle commands but blocks unsafe CLI operatio
   assert.equal(forbiddenSandboxCommandReason('ls -R node_modules/@edgeone/pages-blob'), null);
   assert.equal(forbiddenSandboxCommandReason('npm install @edgeone/pages-blob'), null);
   assert.match(
-    forbiddenSandboxCommandReason('npx edgeone makers deploy --json') || '',
-    /Do not invoke EdgeOne through npx/,
+    forbiddenSandboxCommandReason('edgeone makers dev') || '',
+    /Use the Makers CLI/,
+    'the old CLI is rejected even though the skills still describe it',
+  );
+  assert.match(
+    forbiddenSandboxCommandReason('npx makers deploy --json') || '',
+    /Do not invoke Makers through npx/,
   );
   assert.match(
     forbiddenSandboxCommandReason('curl https://ai-gateway.edgeone.link/v1/models') || '',

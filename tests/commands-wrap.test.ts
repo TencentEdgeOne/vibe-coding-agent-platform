@@ -98,7 +98,7 @@ test('an install or a build stops the dev server before it runs', async () => {
     assert.match(command, /^stop_announce=/);
     assert.match(command, /stop_makers_dev/);
     // Said out loud, or the model goes on describing a preview that is down.
-    assert.match(command, /edgeone makers dev/);
+    assert.match(command, /makers dev/);
   }
   // Everything else is left alone: reading a file or listing a directory does
   // not contend with the server, and tearing down a working preview to run one
@@ -218,29 +218,29 @@ test('allows direct Makers CLI preview but blocks token and account-management c
 
   const [wrapped] = wrapSandboxTools([commandsTool]);
   const preview = await wrapped.handler({
-    command: `edgeone makers dev --port ${MAKERS_DEV_PORT} --skip-env-sync --name demo`,
+    command: `makers dev --port ${MAKERS_DEV_PORT} --skip-env-sync --name demo`,
   }, {});
-  assert.match(received, /edgeone makers dev/);
+  assert.match(received, /makers dev/);
   assert.equal(preview.isError, undefined);
 
   const version = await wrapped.handler({
-    command: 'edgeone --version; echo "EXIT:$?"',
+    command: 'makers --version; echo "EXIT:$?"',
   }, {});
-  assert.match(received, /edgeone --version/);
-  assert.match(received, /EDGEONE_VERSION_EXIT/);
+  assert.match(received, /makers --version/);
+  assert.match(received, /MAKERS_VERSION_EXIT/);
   assert.equal(version.isError, undefined);
 
   received = '';
   const token = await wrapped.handler({
-    command: "edgeone makers deploy -n demo -t 'secret' --json",
+    command: "makers deploy -n demo -t 'secret' --json",
   }, {});
   assert.equal(received, '');
   assert.equal(token.isError, true);
   assert.match((token.content[0] as { text: string }).text, /Do not pass a token/);
 
-  const login = await wrapped.handler({ command: 'edgeone login --site china' }, {});
+  const login = await wrapped.handler({ command: 'makers login --site china' }, {});
   assert.equal(login.isError, true);
-  assert.match((login.content[0] as { text: string }).text, /Only use the sandbox EdgeOne CLI/);
+  assert.match((login.content[0] as { text: string }).text, /Only use the sandbox Makers CLI/);
 
   const api = await wrapped.handler({
     command: 'curl -s -X POST https://pages-api.cloud.tencent.com/v1 -d \'{"Action":"DeletePagesProject"}\'',
@@ -264,8 +264,8 @@ test('version check reports a terminal error when the sandbox CLI is absent', as
       content: [{
         type: 'text',
         text: JSON.stringify({
-          stdout: 'EDGEONE_VERSION_EXIT:127\n',
-          stderr: '/bin/sh: 2: edgeone: not found\n',
+          stdout: 'MAKERS_VERSION_EXIT:127\n',
+          stderr: '/bin/sh: 2: makers: not found\n',
           exitCode: 0,
         }),
       }],
@@ -273,7 +273,7 @@ test('version check reports a terminal error when the sandbox CLI is absent', as
   } as unknown as ClaudeMcpTool;
   const [wrapped] = wrapSandboxTools([commandsTool]);
 
-  const result = await wrapped.handler({ command: 'edgeone --version' }, {});
+  const result = await wrapped.handler({ command: 'makers --version' }, {});
   const output = result.content.map((item) => (
     item && typeof item === 'object' && 'text' in item ? item.text : ''
   )).join('\n');
@@ -330,11 +330,11 @@ test('direct makers dev is normalized, published, and reported through the lifec
     },
   });
 
-  const result = await wrapped.handler({ command: 'edgeone makers dev' }, {});
+  const result = await wrapped.handler({ command: 'makers dev' }, {});
 
   assert.match(
     String(received.command),
-    new RegExp(`nohup edgeone makers dev --port ${MAKERS_DEV_PORT}`),
+    new RegExp(`nohup makers dev --port ${MAKERS_DEV_PORT}`),
   );
   // No --area: `makers dev` does not accept it, so the preview launch cannot be
   // what decides the acceleration area — the SDK create in prepareMakersSession
@@ -373,7 +373,7 @@ test('direct makers dev returns the captured CLI log instead of an unknown sandb
         type: 'text',
         text: JSON.stringify({
           stdout: 'MAKERS_DEV_EXIT:127\n',
-          stderr: 'nohup: failed to run command edgeone: No such file or directory\n',
+          stderr: 'nohup: failed to run command makers: No such file or directory\n',
           exitCode: 0,
         }),
       }],
@@ -397,7 +397,7 @@ test('direct makers dev returns the captured CLI log instead of an unknown sandb
     },
   });
 
-  const result = await wrapped.handler({ command: 'edgeone makers dev' }, {});
+  const result = await wrapped.handler({ command: 'makers dev' }, {});
   const output = result.content.map((item) => (
     item && typeof item === 'object' && 'text' in item ? item.text : ''
   )).join('\n');
@@ -442,14 +442,14 @@ test('direct makers dev names the missing runtime key when the sandbox CLI canno
     state: projectState(),
   });
 
-  const result = await wrapped.handler({ command: 'edgeone makers dev' }, {});
+  const result = await wrapped.handler({ command: 'makers dev' }, {});
   const output = result.content.map((item) => (
     item && typeof item === 'object' && 'text' in item ? item.text : ''
   )).join('\n');
 
   assert.equal(result.isError, true);
   assert.match(output, /Missing API_TOKEN in the Agent Runtime/);
-  assert.doesNotMatch(output, /edgeone makers dev exited with code 1/);
+  assert.doesNotMatch(output, /makers dev exited with code 1/);
 });
 
 test('a dead frontend dev server is not a reason to launch the preview again', async () => {
@@ -463,7 +463,7 @@ test('a dead frontend dev server is not a reason to launch the preview again', a
         text: JSON.stringify({
           stdout: `MAKERS_DEV_EXIT:${MAKERS_DEV_FRONTEND_EXIT}\n`,
           stderr: [
-            'edgeone makers dev is listening on port 8088, but the frontend dev server it proxies to already exited.',
+            'makers dev is listening on port 8088, but the frontend dev server it proxies to already exited.',
             "Error: Cannot find module 'next'",
             '[cli] WARNING: Dev command exited with code 1',
           ].join('\n'),
@@ -486,7 +486,7 @@ test('a dead frontend dev server is not a reason to launch the preview again', a
     state: projectState(),
   });
 
-  const result = await wrapped.handler({ command: 'edgeone makers dev' }, {});
+  const result = await wrapped.handler({ command: 'makers dev' }, {});
   const output = result.content.map((item) => (
     item && typeof item === 'object' && 'text' in item ? item.text : ''
   )).join('\n');
@@ -550,13 +550,13 @@ test('direct makers deploy reports durable deployment state without replacing pr
   });
 
   const result = await wrapped.handler({
-    command: 'edgeone makers deploy -e preview',
+    command: 'makers deploy -e preview',
   }, {});
 
   assert.match(
     String(received.command),
     new RegExp(
-      `edgeone makers deploy -n '${resolveMakersProjectName({ env: {} }, state)}' --json --area global -e preview`,
+      `makers deploy -n '${resolveMakersProjectName({ env: {} }, state)}' --json --area global -e preview`,
     ),
   );
   assert.equal(received.cwd, state.appDir);
@@ -618,8 +618,8 @@ test('a .dev host wraps preview without a --area the dev command cannot take', a
     state,
   });
 
-  await wrapped.handler({ command: 'edgeone makers dev' }, {});
-  assert.match(String(received.command), /edgeone makers dev/);
+  await wrapped.handler({ command: 'makers dev' }, {});
+  assert.match(String(received.command), /makers dev/);
   assert.doesNotMatch(String(received.command), /--area/);
 });
 
@@ -647,7 +647,7 @@ test('a .dev host wraps deploy onto the overseas area', async () => {
     state,
   });
 
-  await wrapped.handler({ command: 'edgeone makers deploy' }, {});
+  await wrapped.handler({ command: 'makers deploy' }, {});
   assert.match(String(received.command), /--area overseas/);
   assert.doesNotMatch(String(received.command), /--area global/);
 });
@@ -691,7 +691,7 @@ test('direct makers deploy surfaces the captured CLI failure', async () => {
     },
   });
 
-  const result = await wrapped.handler({ command: 'edgeone makers deploy' }, {});
+  const result = await wrapped.handler({ command: 'makers deploy' }, {});
   const output = result.content.map((item) => (
     item && typeof item === 'object' && 'text' in item ? item.text : ''
   )).join('\n');

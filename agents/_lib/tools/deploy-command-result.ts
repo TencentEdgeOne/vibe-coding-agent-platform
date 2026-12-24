@@ -31,7 +31,7 @@ export function handleDeployCommandResult(
   const outcome = readMakersDeployOutcome(makersOutput, '', makers.sandboxToken);
   if (outcome.status === 'cli-missing') {
     failDeployment(outcome.error);
-    return withMakersCliUnavailableError(result, 'edgeone makers deploy');
+    return withMakersCliUnavailableError(result, 'makers deploy');
   }
   if (outcome.status === 'error') {
     failDeployment(outcome.error);

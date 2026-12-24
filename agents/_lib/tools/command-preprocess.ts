@@ -76,7 +76,7 @@ export function withCommandEnvironment(args: unknown, env: Record<string, string
 
 const DEV_SERVER_STOPPED_NOTICE = 'The preview dev server was stopped before this command, '
   + 'because a build or an install in the same directory races it over .next and node_modules. '
-  + 'The preview is down until you run `edgeone makers dev` again.';
+  + 'The preview is down until you run `makers dev` again.';
 
 
 export function withDevServerStopped(command: string) {

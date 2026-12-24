@@ -140,7 +140,13 @@ test('a sandbox CLI login failure names the runtime key, not a browser login', (
 
   assert.match(rewritten, /Missing API_TOKEN in the Agent Runtime/);
   assert.doesNotMatch(rewritten, /token\s*[:=]/i);
-  assert.equal(describeMissingMakersRuntimeToken('edgeone makers dev bound port 8090'), '');
+  // The makers CLI's login gate has its own wording; leaving it raw sends the
+  // operator looking for a browser login the sandbox cannot open.
+  assert.match(
+    describeMissingMakersRuntimeToken('[cli][✘] Not signed in. Run `makers login`, set MAKERS_API_TOKEN, or pass -t/--token.'),
+    /Missing API_TOKEN in the Agent Runtime/,
+  );
+  assert.equal(describeMissingMakersRuntimeToken('makers dev bound port 8090'), '');
 });
 
 // The master credential is the one thing the sandbox must never hold: it is

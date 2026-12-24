@@ -17,10 +17,10 @@ test('the product name keeps the brand and drops the tier', () => {
 // leave something that still reads as a command rather than as prose.
 test('a CLI invocation keeps its lowercase shape', () => {
   assert.equal(
-    withoutPlatformName('edgeone makers dev --port 8088 --skip-env-sync --name demo'),
+    withoutPlatformName('makers dev --port 8088 --skip-env-sync --name demo'),
     'edgeone dev --port 8088 --skip-env-sync --name demo',
   );
-  assert.equal(withoutPlatformName('edgeone makers deploy --json'), 'edgeone deploy --json');
+  assert.equal(withoutPlatformName('makers deploy --json'), 'edgeone deploy --json');
 });
 
 test('the tier standing on its own becomes the brand, in either case', () => {

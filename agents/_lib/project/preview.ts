@@ -161,7 +161,7 @@ const previewStarts = new Map<string, Promise<ReturnType<typeof previewServerInf
 
 /**
  * One start per project at a time. The preview panel, the agent's
- * start_preview tool, and its own `edgeone makers dev` command all end up here,
+ * start_preview tool, and its own `makers dev` command all end up here,
  * often together; a second CLI on the same port breaks the first. A caller
  * that does not force a restart joins the start in flight; a forced restart
  * runs after it.
@@ -258,7 +258,7 @@ async function launchPreviewServer(
       ? `${MAKERS_CLI_UNAVAILABLE_ERROR_CODE}: ${MAKERS_CLI_UNAVAILABLE_MESSAGE}`
       : describeMissingMakersRuntimeToken(startOutput)
         || startOutput
-        || 'Failed to start edgeone makers dev.';
+        || 'Failed to start makers dev.';
     throw new Error(
       redactSecret(
         failure,

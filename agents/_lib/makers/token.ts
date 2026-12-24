@@ -110,17 +110,17 @@ export async function resolveSandboxMakersToken(
 }
 
 /**
- * The sandbox CLI's own wording names EDGEONE_PAGES_API_TOKEN and a browser
- * login, neither of which the operator can do from this host. The missing
- * thing is the runtime key that would have minted a tenant credential.
+ * The sandbox CLI's own wording names MAKERS_API_TOKEN / EDGEONE_PAGES_API_TOKEN
+ * and a browser login, neither of which the operator can do from this host. The
+ * missing thing is the runtime key that would have minted a tenant credential.
  */
 export function describeMissingMakersRuntimeToken(output = '') {
-  if (!/not authenticated|browser login is unavailable|Please provide a token via/i.test(output)) {
+  if (!/not authenticated|browser login is unavailable|Please provide a token via|Not signed in|set MAKERS_API_TOKEN/i.test(output)) {
     return '';
   }
   return [
     'Missing API_TOKEN in the Agent Runtime.',
-    'Live preview and deploy run `edgeone makers dev` inside the sandbox, which cannot open a browser login.',
+    'Live preview and deploy run `makers dev` inside the sandbox, which cannot open a browser login.',
     'Add API_TOKEN to the project environment variables and restart.',
   ].join(' ');
 }

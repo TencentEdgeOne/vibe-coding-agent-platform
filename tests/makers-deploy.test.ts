@@ -33,9 +33,9 @@ import { projectState, readCommandsWrapSource } from './helpers/fixtures.ts';
 
 test('builds a non-interactive direct CLI deploy command', () => {
   const production = buildMakersDeployCommand('vibe-coding-playground');
-  const preview = buildMakersDeployCommand('demo', 'edgeone makers deploy -e preview');
-  assert.match(production, /edgeone makers deploy -n 'vibe-coding-playground' --json --area global/);
-  assert.match(preview, /edgeone makers deploy -n 'demo' --json --area global -e preview/);
+  const preview = buildMakersDeployCommand('demo', 'makers deploy -e preview');
+  assert.match(production, /makers deploy -n 'vibe-coding-playground' --json --area global/);
+  assert.match(preview, /makers deploy -n 'demo' --json --area global -e preview/);
   assert.match(production, /--skip-ai-gateway-sync/);
   assert.match(preview, /--skip-ai-gateway-sync/);
   // Vendored skills require an attribution flag for agent-driven CLI deploys.
@@ -49,7 +49,7 @@ test('builds a non-interactive direct CLI deploy command', () => {
 
 test('an international site deploys to the overseas area', () => {
   const command = buildMakersDeployCommand('demo', '', { area: 'overseas' });
-  assert.match(command, /edgeone makers deploy -n 'demo' --json --area overseas/);
+  assert.match(command, /makers deploy -n 'demo' --json --area overseas/);
   assert.doesNotMatch(command, /--area global/);
 });
 
@@ -66,7 +66,7 @@ test('the dev server build output is reclaimed between the stop and the build', 
   // The invocation, not the shell function the stop script defines above it.
   const stopped = command.lastIndexOf('stop_makers_dev');
   const reclaimed = command.indexOf('rm -rf .next');
-  const built = command.indexOf('edgeone makers deploy -n');
+  const built = command.indexOf('makers deploy -n');
   assert.ok(reclaimed !== -1, '.next is never reclaimed');
   // Both ends of the window matter. Earlier, and it is the race the stop exists
   // to avoid: a dev server still flushing writes the directory back. Later, and
@@ -91,7 +91,7 @@ test('the platform output tree is reclaimed before the build, not just Next', ()
 
   const stopped = command.lastIndexOf('stop_makers_dev');
   const reclaimed = command.indexOf('rm -rf .edgeone');
-  const built = command.indexOf('edgeone makers deploy -n');
+  const built = command.indexOf('makers deploy -n');
   assert.ok(reclaimed !== -1, '.edgeone is never reclaimed');
   assert.ok(stopped < reclaimed, 'the reclaim must not run while the dev server is up');
   assert.ok(reclaimed < built, 'the reclaim must not run after the build');
@@ -118,7 +118,7 @@ test('the npm cache is given back before the build, not after the upload', () =>
   });
 
   const reclaimed = command.indexOf('npm cache clean --force');
-  const built = command.indexOf('edgeone makers deploy -n');
+  const built = command.indexOf('makers deploy -n');
   assert.ok(reclaimed !== -1, 'the npm cache is never reclaimed');
   assert.ok(reclaimed < built, 'reclaiming after the build frees nothing the build needed');
 
@@ -221,7 +221,7 @@ test('detects Makers deploy hosts and rejects sandbox /preview/ URLs', () => {
 });
 
 test('redacts secrets from CLI output', () => {
-  assert.equal(redactSecret('edgeone makers deploy -t secret-token --json', 'secret-token'), 'edgeone makers deploy -t [redacted] --json');
+  assert.equal(redactSecret('makers deploy -t secret-token --json', 'secret-token'), 'makers deploy -t [redacted] --json');
 });
 
 test('parses quota errors from CLI text when --json is missing', () => {
@@ -556,7 +556,7 @@ test('one reading of the CLI output serves both ways of publishing', () => {
 
   // A missing CLI is an image problem, not something to report as a bad deploy.
   assert.equal(
-    readMakersDeployOutcome('sh: 1: edgeone: not found\nMAKERS_DEPLOY_EXIT:127\n').status,
+    readMakersDeployOutcome('sh: 1: makers: not found\nMAKERS_DEPLOY_EXIT:127\n').status,
     'cli-missing',
   );
 
@@ -828,8 +828,8 @@ test('uses the sandbox-provided CLI without installing or prewarming it', async 
   assert.doesNotMatch(source, /npm install -g edgeone/);
   assert.doesNotMatch(source, /edgeone-cli-install/);
   assert.doesNotMatch(source, /prewarmEdgeoneCli|ensureEdgeoneCli/);
-  assert.match(source, /edgeone makers deploy/);
-  assert.match(source, /edgeone makers dev/);
+  assert.match(source, /makers deploy/);
+  assert.match(source, /makers dev/);
   assert.doesNotMatch(source, /buildDeployToMakersTool|buildPublishPreviewTool/);
 });
 
@@ -867,9 +867,9 @@ test('a streamed publish writes where it is being read, and still reads itself b
   // The foreground assembly has no reader until it returns, so it collects and
   // reprints. The streamed one must not: redirected into the log it would be
   // invisible until the end, which is the whole failure being fixed.
-  assert.match(blocking, /edgeone makers deploy[^\n]*> \/tmp\/makers-deploy\.log 2>&1/);
+  assert.match(blocking, /makers deploy[^\n]*> \/tmp\/makers-deploy\.log 2>&1/);
   assert.match(blocking, /^cat \/tmp\/makers-deploy\.log$/m);
-  assert.doesNotMatch(streamed, /edgeone makers deploy[^\n]*> \/tmp\/makers-deploy\.log/);
+  assert.doesNotMatch(streamed, /makers deploy[^\n]*> \/tmp\/makers-deploy\.log/);
   assert.doesNotMatch(streamed, /^cat \/tmp\/makers-deploy\.log$/m);
 
   // Both still end in the marker the exit code is read from, and both still

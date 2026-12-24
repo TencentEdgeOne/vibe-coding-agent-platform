@@ -186,20 +186,20 @@ test('the deploy button sends product language while the tool carries the constr
   assert.match(assemble, /buildDeployProjectTool/);
   assert.match(assemble, /mcp__\$\{mcpServerName\}__\$\{DEPLOY_PROJECT_TOOL_NAME\}/);
   assert.doesNotMatch(prompt, /deploy_project/);
-  assert.doesNotMatch(prompt, /edgeone makers deploy --json once/);
+  assert.doesNotMatch(prompt, /makers deploy --json once/);
 });
 
 test('a publish reads as one row in the transcript, whoever started it', () => {
   // What the pipeline records for its own run.
   assert.equal(
-    presentToolActivity({ name: 'commands', inputSummary: 'edgeone makers deploy' }).action,
+    presentToolActivity({ name: 'commands', inputSummary: 'makers deploy' }).action,
     'Deploy project',
   );
   // What the model's command tool records for the same work.
   assert.equal(
     presentToolActivity({
       name: 'mcp__sandbox__commands',
-      inputSummary: JSON.stringify({ command: "edgeone makers deploy -n 'vibe-coding-1234' --json" }),
+      inputSummary: JSON.stringify({ command: "makers deploy -n 'vibe-coding-1234' --json" }),
     }).action,
     'Deploy project',
   );

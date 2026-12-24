@@ -22,6 +22,7 @@ import { timeStage } from '../utils/timing.ts';
 import { READINESS_BUDGET_MS, SANDBOX_EXTENSION_SECONDS } from './budgets.ts';
 import { once, settled } from './inflight.ts';
 import { resolveSandboxNpmEnv } from '../makers/npm-install.ts';
+import { ensureMakersCli } from '../makers/cli-install.ts';
 
 export type SandboxHandle = {
   state: ProjectState;
@@ -277,6 +278,9 @@ async function activate(
     options.send?.({ type: 'prepare_phase', data: { phase: 'workspace' } });
   }
   await ensureWorkspaceDirectories(context, state);
+  // The template's dev/deploy commands are `makers ...`; a sandbox image that
+  // does not ship the CLI gets it before the coding agent can ask for preview.
+  await ensureMakersCli(context, vm);
 
   // A brand-new conversation has nothing to probe or unpack. The chat task
   // record may already exist; that is not a snapshot.

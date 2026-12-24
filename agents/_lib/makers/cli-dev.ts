@@ -443,7 +443,7 @@ export function previewRestoredUrl(
  */
 export function buildMakersDevLaunchCommand(port: number, projectName: string) {
   return [
-    'edgeone makers dev',
+    'makers dev',
     `--port ${port}`,
     '--skip-env-sync',
     '--skip-ai-gateway-sync',
@@ -620,7 +620,7 @@ export function buildMakersDevBackgroundCommand({
     '  sleep 1',
     'done',
     `if [ -n "$bound_port" ] && [ "$bound_port" != "${makersPort}" ]; then`,
-    `  echo "edgeone makers dev bound port $bound_port instead of the requested ${makersPort}, so the preview proxy has nothing to forward to. Port ${makersPort} was still held when the CLI started." >&2`,
+    `  echo "makers dev bound port $bound_port instead of the requested ${makersPort}, so the preview proxy has nothing to forward to. Port ${makersPort} was still held when the CLI started." >&2`,
     '  echo "--- makers-dev log ---" >&2',
     `  tail -n 60 ${shellQuote(MAKERS_DEV_LOG_PATH)} >&2 2>/dev/null || true`,
     '  kill $proxy_pid "$dev_pid" >/dev/null 2>&1 || true',
@@ -631,7 +631,7 @@ export function buildMakersDevBackgroundCommand({
     // printed Error: lines, and those are the exit, not a route that throws
     // on every request.
     'if [ "$frontend_dead" = 1 ]; then',
-    `  echo "edgeone makers dev is listening on port ${makersPort}, but the frontend dev server it proxies to already exited, so the preview cannot become ready. Starting the preview again runs that same command and fails the same way. Fix what the log names." >&2`,
+    `  echo "makers dev is listening on port ${makersPort}, but the frontend dev server it proxies to already exited, so the preview cannot become ready. Starting the preview again runs that same command and fails the same way. Fix what the log names." >&2`,
     '  echo "--- makers-dev log ---" >&2',
     `  report_makers_dev_log ${shellQuote(MAKERS_DEV_LOG_PATH)} >&2`,
     '  echo "--- preview proxy log ---" >&2',
@@ -641,7 +641,7 @@ export function buildMakersDevBackgroundCommand({
     '  exit 0',
     'fi',
     `if [ "\${app_errors:-0}" -ge ${MAKERS_DEV_APP_ERROR_THRESHOLD} ]; then`,
-    `  echo "edgeone makers dev is serving on port ${makersPort}, but the project throws on every request, so the preview cannot become ready. Fix what the error below names and start the preview again; relaunching on its own changes nothing." >&2`,
+    `  echo "makers dev is serving on port ${makersPort}, but the project throws on every request, so the preview cannot become ready. Fix what the error below names and start the preview again; relaunching on its own changes nothing." >&2`,
     // One throw repeated eighty times used to be the whole of this report, and
     // the cause was as hard to find as it would have been in silence. Dropping
     // the per-line timestamp makes the repeats identical so they collapse to
@@ -656,7 +656,7 @@ export function buildMakersDevBackgroundCommand({
     `  echo "MAKERS_DEV_EXIT:${MAKERS_DEV_APP_ERROR_EXIT}"`,
     '  exit 0',
     'fi',
-    `echo "edgeone makers dev did not become ready on port ${makersPort} (proxied via ${previewPort}${prefix}/). The CLI proxies the application to its frontend dev server; connection refused there means that server never accepted connections. Repeated proxy stacks are omitted below." >&2`,
+    `echo "makers dev did not become ready on port ${makersPort} (proxied via ${previewPort}${prefix}/). The CLI proxies the application to its frontend dev server; connection refused there means that server never accepted connections. Repeated proxy stacks are omitted below." >&2`,
     'echo "--- makers-dev log ---" >&2',
     `report_makers_dev_log ${shellQuote(MAKERS_DEV_LOG_PATH)} >&2`,
     'echo "--- preview proxy log ---" >&2',
